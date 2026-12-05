@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abderrahmen Shoes</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191919;
+  padding: 20px 15px;
+  text-align: center;
+  border-bottom: 2px solid #ff6b00;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #ff6b00;
+}
+
+header p {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.hero {
+  padding: 35px 20px;
+  text-align: center;
+  background: linear-gradient(140deg,#272727,#101010);
+}
+
+.hero h1 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: #ff6b00;
+}
+
+.hero p {
+  color: #bbb;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.hero a {
+  display: inline-block;
+  background: #ff6b00;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.tools {
+  padding: 20px 15px 5px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 15px;
+}
+
+.categories button {
+  border: 1px solid #444;
+  background: #222;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.categories button.active {
+  background: #ff6b00;
+  border-color: #ff6b00;
+}
+
+.section-title {
+  padding: 15px;
+  font-size: 21px;
+}
+
+.section-title span {
+  color: #ff6b00;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  padding: 12px;
+}
+
+.product {
+  background: #202020;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.product img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  background: #333;
+}
+
+.product-info {
+  padding: 12px;
+}
+
+.product h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.product p {
+  color: #ff8a36;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.product small {
+  color: #aaa;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.order {
+  display: block;
+  text-align: center;
+  background: #ff6b00;
+  color: white;
+  text-decoration: none;
+  padding: 10px 5px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.about {
+  margin: 20px 15px;
+  background: #202020;
+  padding: 22px;
+  border-radius: 12px;
+  line-height: 1.9;
+}
+
+.about h2 {
+  color: #ff6b00;
+  margin-bottom: 10px;
+}
+
+footer {
+  background: #080808;
+  padding: 25px 15px;
+  text-align: center;
+  color: #aaa;
+  line-height: 2;
+  font-size: 13px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 18px;
+  left: 15px;
+  background: #20c76a;
+  color: white;
+  text-decoration: none;
+  padding: 13px 17px;
+  border-radius: 30px;
+  font-weight: bold;
+  box-shadow: 0 3px 15px #000;
+}
+
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  color: #aaa;
+  padding: 30px;
+}
+
+@media (min-width: 700px) {
+  .products {
+    grid-template-columns: repeat(4,1fr);
+  }
+  .product img {
+    height: 210px;
+  }
+  .hero {
+    padding: 60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ABDERRAHMEN SHOES</div>
+  <p>YOUR STYLE · YOUR CHOICE</p>
+</header>
+
+<section class="hero">
+  <h1>اكتشف أسلوبك <span>الجديد</span></h1>
+  <p>
+    أفضل الأحذية الرياضية والكاجوال
+    بأسعار مناسبة وتصاميم مميزة.
+  </p>
+  <a href="#products">اكتشف المنتجات</a>
+</section>
+
+<div class="tools">
+  <input
+    type="search"
+    id="search"
+    placeholder="ابحث عن حذائك المفضل..."
+  >
+</div>
+
+<div class="categories">
+  <button class="active" onclick="filterProducts('all',this)">الكل</button>
+  <button onclick="filterProducts('men',this)">رجالي</button>
+  <button onclick="filterProducts('women',this)">نسائي</button>
+  <button onclick="filterProducts('sport',this)">رياضي</button>
+</div>
+
+<h2 class="section-title" id="products">
+  أحدث <span>المنتجات</span>
+</h2>
+
+<div class="products" id="productList"></div>
+
+<section class="about">
+  <h2>من نحن؟</h2>
+  <p>
+    مرحباً بك في Abderrahmen Shoes.
+    متجر يهتم بالأناقة والراحة ويقدم
+    تشكيلة من الأحذية لتناسب ذوقك.
+    اختر حذاءك وتواصل معنا لإتمام الطلب.
+  </p>
+</section>
+
+<footer>
+  <strong>ABDERRAHMEN SHOES</strong>
+  <p>شكراً لثقتكم بنا ❤️</p>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<a class="whatsapp" id="contact" href="#" target="_blank">
+  WhatsApp ☎
+</a>
+
+<script>
+
+// ضع رقم WhatsApp الخاص بك هنا
+// اكتب رمز البلد ثم الرقم دون + أو مسافات
+const phone = "213XXXXXXXXX";
+
+const products = [
+  {
+    name: "حذاء رياضي أسود",
+    price: 4500,
+    category: "sport",
+    type: "رجالي",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+  },
+  {
+    name: "حذاء رياضي أبيض",
+    price: 5200,
+    category: "men",
+    type: "رجالي",
+    image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"
+  },
+  {
+    name: "حذاء عصري",
+    price: 3900,
+    category: "women",
+    type: "نسائي",
+    image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600"
+  },
+  {
+    name: "حذاء رياضي أنيق",
+    price: 4800,
+    category: "sport",
+    type: "رياضي",
+    image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600"
+  }
+];
+
+let currentCategory = "all";
+
+function renderProducts() {
+  const list = document.getElementById("productList");
+  const search = document.getElementById("search").value
+    .trim().toLowerCase();
+
+  const filtered = products.filter(product => {
+    const matchesCategory =
+      currentCategory === "all" ||
+      product.category === currentCategory;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  list.innerHTML = "";
+
+  if (filtered.length === 0) {
+    list.innerHTML =
+      '<div class="empty">لم نجد أي منتج مطابق لبحثك.</div>';
+    return;
+  }
+
+  filtered.forEach(product => {
+    const message = encodeURIComponent(
+      "السلام عليكم، أريد طلب: " +
+      product.name + " بسعر " +
+      product.price + " دج"
+    );
+
+    list.innerHTML += `
+      <div class="product">
+        <img src="${product.image}"
+             alt="${product.name}"
+             loading="lazy">
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <small>${product.type}</small>
+          <p>${product.price.toLocaleString("fr-FR")} دج</p>
+          <a class="order"
+             href="https://wa.me/${phone}?text=${message}"
+             target="_blank">
+             اطلب الآن
+          </a>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function filterProducts(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".categories button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+  renderProducts();
+}
+
+document.getElementById("search")
+  .addEventListener("input", renderProducts);
+
+document.getElementById("contact").href =
+  "https://wa.me/" + phone;
+
+renderProducts();
+
+</script>
+</body>
+</html>
